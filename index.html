@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>FAN TAN Signals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#050403;--card:#0f0c07;--line:#5b4515;--tx:#fff4d6;--mu:#b5a578;--good:#2fd47a;--med:#f2b134;--no:#7d7794;--big:#d49a22;--small:#3f9a3a;--odd:#e5343d;--even:#2f6bff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.5;background:radial-gradient(120% 55% at 50% -8%,#3a2a08 0%,#050403 60%) fixed,#050403}
+main{max-width:520px;margin:0 auto;padding:12px}
+h2{font-size:15px;margin:0 0 8px;color:#f5c542;display:flex;align-items:center;gap:8px}
+.card{background:var(--card);border:1.5px solid #6b5320;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 0 16px rgba(245,197,66,.07)}
+.muted{color:var(--mu);font-size:13px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logoslot{flex:0 0 84px;width:84px;height:84px}
+.ht{flex:1;min-width:0;line-height:1.05;border-left:1px solid #6b5320;padding-left:10px}
+.t1{font-size:20px;font-weight:700}.t2{font-size:36px;font-weight:900;background:linear-gradient(#fff2a8,#d9a21b);-webkit-background-clip:text;background-clip:text;color:transparent}.t3{font-size:12px;color:var(--mu);margin-top:4px}
+.hb{display:flex;flex-direction:column;align-items:center;gap:2px;background:#0a0805;color:#f5c542;border:1.5px solid #d9a21b;border-radius:14px;padding:8px 10px;font:inherit;font-size:11px;cursor:pointer}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{display:flex;align-items:center;gap:10px;border-radius:16px;padding:12px;border:1.5px solid var(--c);background:linear-gradient(135deg,var(--c1),#050403);min-height:80px;box-shadow:0 0 14px rgba(255,255,255,.05)}
+.tile .ring{flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 0 12px var(--c)}
+.tile small{display:block;font-size:12px;color:#e6dfc8;line-height:1.2}.tile b{font-size:26px;line-height:1.15}
+.sec{border-width:2px}
+.sec h2{justify-content:space-between}
+.tag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;color:#1a1204;background:linear-gradient(#ffe27a,#d9a21b)}
+.sig{text-align:center}
+.sig.good{border-color:var(--good);box-shadow:0 0 18px rgba(47,212,122,.25)}.sig.med{border-color:var(--med);box-shadow:0 0 18px rgba(242,177,52,.22)}.sig.wait{border-color:#3d3858}
+.cls{font-weight:700;font-size:15px}.good .cls{color:var(--good)}.med .cls{color:var(--med)}.wait .cls{color:var(--no)}
+.res{font-size:46px;font-weight:900;line-height:1.15;margin:4px 0}
+.res.none{color:var(--no);font-size:26px;padding:12px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.opt{border:2px solid rgba(255,230,138,.35);border-radius:14px;padding:14px 6px;font-size:24px;font-weight:900;color:#fff;opacity:.35;background:#15110a}
+.opt.on{opacity:1;border-color:#fff2a8;box-shadow:0 0 18px #ffd34d;transform:scale(1.04)}
+.opt.big{background:linear-gradient(#e0ab32,#8a5f0c)}.opt.small{background:linear-gradient(#4fbf49,#1f5e1c)}
+.opt.odd{background:linear-gradient(#f0505a,#8a0f19)}.opt.even{background:linear-gradient(#4f8aff,#173c94)}
+.nums{display:flex;justify-content:center;gap:10px;margin:10px 0 4px}
+.nb{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;border:3px solid #fff2a8;box-shadow:0 0 14px rgba(255,211,77,.5);background:radial-gradient(circle at 35% 30%,#ffd34d,#8a5d08);color:#1a1204;position:relative}
+.nb.ex{background:#1b1710;color:#6b6350;border:3px dashed #5b4515;box-shadow:none;opacity:.7}
+.nb.ex::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;margin-top:-1px;background:#ff4d52;transform:rotate(-45deg)}
+.code{font-size:30px;letter-spacing:8px;font-weight:900;color:#f5c542;margin-top:4px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:260px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a21b,#fff2a8)}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.btns button{border:2px solid rgba(255,230,138,.55);border-radius:16px;height:84px;font:800 30px inherit;font-family:inherit;cursor:pointer;color:#fff;box-shadow:0 0 14px rgba(0,0,0,.6),inset 0 0 18px rgba(255,255,255,.08)}
+.btns button small{display:block;font-size:11px;font-weight:600;opacity:.9}
+.btns button:active{transform:scale(.96)}
+.b1,.b2{background:linear-gradient(#4fbf49,#1f5e1c)}.b3,.b4{background:linear-gradient(#e0ab32,#8a5f0c)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.board{background:#fff;border-radius:10px;overflow-x:auto;overflow-y:hidden;height:174px;border:2px solid #d9d9e3}
+.road{position:relative;height:168px;min-width:100%;background-image:linear-gradient(#d4d4de 1px,transparent 1px),linear-gradient(90deg,#d4d4de 1px,transparent 1px);background-size:28px 28px}
+.cell{position:absolute;width:22px;height:22px;margin:3px;border-radius:50%;color:#fff;font-size:12px;line-height:22px;text-align:center;font-weight:700}
+.cell.s{background:var(--small)}.cell.g{background:var(--big)}
+.cell i{position:absolute;top:-8px;right:-8px;width:14px;height:14px;border-radius:50%;font-size:9px;line-height:14px;font-style:normal;color:#08101c}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:12px;color:var(--mu)}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#0a0805;border-radius:10px;padding:8px 10px;text-align:center}.stat b{display:block;font-size:20px}.stat small{font-size:11px;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;color:var(--mu);font-weight:600;text-align:left;padding:2px 0}
+td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child){text-align:center}
+.ok{color:var(--good);font-weight:800}.bad{color:#ff6b6b;font-weight:800}.sk{color:var(--no)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tools button,.tools label{background:#0a0805;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.tools input{width:70px;background:#0a0805;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:4px;font:inherit}
+textarea{width:100%;background:#0a0805;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}
+.pri{background:linear-gradient(#ffe27a,#d9a21b);color:#1a1204;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;width:100%;cursor:pointer;margin-top:8px}
+.note{display:flex;gap:12px;align-items:center;border:1.5px solid #d9a21b;border-radius:14px;padding:12px;background:#0a0805;font-size:13px;line-height:1.5;margin-bottom:12px}
+.note b{color:#f5c542;font-size:22px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="hd">
+  <svg class="logoslot" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff2a8"/><stop offset=".6" stop-color="#d9a21b"/><stop offset="1" stop-color="#6b4a06"/></radialGradient></defs><circle cx="50" cy="50" r="46" fill="#0a0805" stroke="#d9a21b" stroke-width="3"/><g fill="url(#lg)"><circle cx="30" cy="34" r="8"/><circle cx="50" cy="26" r="8"/><circle cx="70" cy="34" r="8"/><circle cx="26" cy="56" r="8"/><circle cx="46" cy="50" r="8"/><circle cx="66" cy="58" r="8"/><circle cx="40" cy="72" r="8"/><circle cx="60" cy="76" r="8"/></g></svg>
+  <div class="ht"><div class="t1">FAN</div><div class="t2">TAN</div><div class="t3">Prediction Signals</div></div>
+  <button class="hb" id="undo" aria-label="শেষ ফল মুছুন">↶<span>আনডু</span></button>
+</header>
+
+<div class="dash" id="dash"></div>
+
+<div class="note"><b>?</b><div id="hint"></div></div>
+
+<div class="card sec" id="sBS"></div>
+<div class="card sec" id="sOE"></div>
+<div class="card sec" id="sTN"></div>
+
+<div class="card">
+  <h2>ফল ইনপুট (১ – ৪)</h2>
+  <div class="muted" style="margin-bottom:8px">টেবিলে যে সংখ্যা এসেছে সেটা চাপুন। ১,২ = SMALL · ৩,৪ = BIG</div>
+  <div class="btns" id="btns"><button class="b1" data-n="1">1<small>SMALL · ODD</small></button><button class="b2" data-n="2">2<small>SMALL · EVEN</small></button><button class="b3" data-n="3">3<small>BIG · ODD</small></button><button class="b4" data-n="4">4<small>BIG · EVEN</small></button></div>
+</div>
+
+<div class="card">
+  <h2>ফলাফল বোর্ড</h2>
+  <div class="board"><div class="road" id="road"></div></div>
+  <div class="lg"><span><i style="background:var(--small)"></i>SMALL (১,২)</span><span><i style="background:var(--big)"></i>BIG (৩,৪)</span></div>
+</div>
+
+<div class="card">
+  <h2>পারফরম্যান্স</h2>
+  <table><tr><th>সিগন্যাল</th><th>সঠিক</th><th>ভুল</th><th>হিট %</th></tr><tbody id="perf"></tbody></table>
+  <h2 style="margin-top:14px">শেষ ১০ সিগন্যাল</h2>
+  <table><tr><th>ফল</th><th>B/S</th><th>O/E</th><th>৩ সংখ্যা</th></tr><tbody id="log"></tbody></table>
+</div>
+
+<div class="card">
+  <h2>History ও সেটিং</h2>
+  <textarea id="paste" rows="3" placeholder="অনেকগুলো ফল একসঙ্গে পেস্ট করুন, যেমন: 3124421331…"></textarea>
+  <div class="tools"><button id="padd">SAVE (History যোগ করুন)</button><label>বিশ্লেষণ উইন্ডো <input id="win" type="number" min="8" max="200"></label></div>
+  <div class="tools"><button id="clr">সব মুছুন</button></div>
+</div>
+
+<p class="muted">প্রতিটা হাত স্বাধীন, আগের ফল পরের ফল ঠিক করে না। সিগন্যাল শুধু ইতিহাসের হিসাব, জেতার নিশ্চয়তা নয়। এই অ্যাপ নিজে বাজি ধরে না এবং কোনো ক্যাসিনো সাইটের সঙ্গে যুক্ত নয়।</p>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)},KEY='fantan-v1',MIN=10;
+var S={h:[],win:20,st:{bs:[0,0],oe:[0,0],tn:[0,0]},log:[]};
+try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)S=d}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var SETS={4:'123',3:'124',2:'134',1:'234'}; /* বাদ পড়া সংখ্যা -> সেট */
+function win(){return S.h.slice(-S.win)}
+function cls(m,g,md){return m>=g?'good':m>=md?'med':'wait'}
+function signals(){
+  if(S.h.length<MIN)return null;
+  var w=win(),n=w.length,c={1:0,2:0,3:0,4:0};w.forEach(function(x){c[x]++});
+  var big=c[3]+c[4],sm=c[1]+c[2],od=c[1]+c[3],ev=c[2]+c[4];
+  var mb=Math.abs(big-sm)/n,mo=Math.abs(od-ev)/n;
+  var arr=[1,2,3,4].sort(function(a,b){return c[b]-c[a]}),mt=(c[arr[0]]-c[arr[1]])/n;
+  var bs=cls(mb,.25,.1),oe=cls(mo,.25,.1),tn=cls(mt,.2,.08);
+  return{
+    bs:{k:bs,v:bs==='wait'?null:(big<sm?'BIG':'SMALL'),s:Math.round(mb*100)},
+    oe:{k:oe,v:oe==='wait'?null:(od<ev?'ODD':'EVEN'),s:Math.round(mo*100)},
+    tn:{k:tn,v:tn==='wait'?null:SETS[arr[0]],ex:arr[0],s:Math.round(mt*100)}
+  };
+}
+function hit(sig,r){
+  if(!sig||!sig.v)return null;
+  if(sig===null)return null;
+  return sig.t==='bs'?((r>=3)===(sig.v==='BIG')):sig.t==='oe'?((r%2===1)===(sig.v==='ODD')):(sig.v.indexOf(r)>=0);
+}
+function grade(r){
+  var cur=signals();if(!cur||S.h.length<MIN)return;
+  var o={r:r,bs:null,oe:null,tn:null};
+  [['bs',(r>=3)===(cur.bs.v==='BIG')],['oe',(r%2===1)===(cur.oe.v==='ODD')],['tn',cur.tn.v&&cur.tn.v.indexOf(r)>=0]].forEach(function(p){
+    if(cur[p[0]].v){var ok=!!p[1];o[p[0]]=ok;S.st[p[0]][ok?0:1]++}
+  });
+  S.log.push(o);if(S.log.length>200)S.log.shift();
+}
+function add(r){grade(r);S.h.push(r);if(S.h.length>2000)S.h.shift();save();render()}
+function sec(id,title,cur,body){
+  var k=cur?cur.k:'wait',lab=!cur?'ডাটা সংগ্রহ হচ্ছে':k==='good'?'GOOD সিগন্যাল':k==='med'?'MEDIUM সিগন্যাল':'WAIT · অপেক্ষা করুন';
+  $(id).className='card sec sig '+k;
+  $(id).innerHTML='<h2>'+title+'<span class="tag">'+(cur?'স্কোর '+cur.s+'%':S.h.length+'/'+MIN)+'</span></h2><div class="cls">'+lab+'</div>'+body;
+}
+function render(){
+  var g=signals(),a=S.st.bs[0]+S.st.oe[0]+S.st.tn[0],b=S.st.bs[1]+S.st.oe[1]+S.st.tn[1];
+  $('dash').innerHTML=[['মোট রাউন্ড',S.h.length,'#f5c542','#3a2705','#'],['হিট রেট',(a+b?Math.round(a*100/(a+b)):0)+'%','#2fd47a','#0a3a1c','%'],['সঠিক সিগন্যাল',a,'#2fd47a','#0a3a1c','✓'],['ভুল সিগন্যাল',b,'#ff4d52','#3a0a0e','✗']].map(function(t){return '<div class="tile" style="--c:'+t[2]+';--c1:'+t[3]+'"><div class="ring">'+t[4]+'</div><div><small>'+t[0]+'</small><b>'+t[1]+'</b></div></div>'}).join('');
+  $('hint').textContent=S.h.length<MIN?'সিগন্যাল পেতে অন্তত '+MIN+'টা ফল লাগবে। আরও '+(MIN-S.h.length)+'টা ফল ইনপুট দিন বা History পেস্ট করুন।':'পরের রাউন্ডের ৩ ধরনের সিগন্যাল নিচে একসঙ্গে দেখানো হচ্ছে। ফল এলে নিচের ১–৪ বোতাম চাপুন।';
+  var w=g&&g.bs.v;
+  function pair(x,y,cx,cy,v){return '<div class="pair"><div class="opt '+cx+(v===x?' on':'')+'">'+x+'</div><div class="opt '+cy+(v===y?' on':'')+'">'+y+'</div></div>'}
+  function none(){return '<div class="res none">— সিগন্যাল নেই —</div>'}
+  function bar(s){return '<div class="bar"><i style="width:'+Math.min(100,s*2.5)+'%"></i></div>'}
+  sec('sBS','BIG / SMALL',g&&g.bs,(g&&g.bs.v?pair('BIG','SMALL','big','small',g.bs.v)+bar(g.bs.s):none()));
+  sec('sOE','ODD / EVEN',g&&g.oe,(g&&g.oe.v?pair('ODD','EVEN','odd','even',g.oe.v)+bar(g.oe.s):none()));
+  var nb='';if(g&&g.tn.v){nb='<div class="nums">'+[1,2,3,4].map(function(n){return '<div class="nb'+(n===g.tn.ex?' ex':'')+'">'+n+'</div>'}).join('')+'</div><div class="code">'+g.tn.v+'</div><div class="muted">বাদ: '+g.tn.ex+'</div>'+bar(g.tn.s)}else nb=none();
+  sec('sTN','৩ সংখ্যার প্রেডিকশন',g&&g.tn,nb);
+  /* board: 6 rows, column-wise */
+  var rd='';S.h.slice(-180).forEach(function(r,i){var col=Math.floor(i/6),row=i%6;rd+='<div class="cell '+(r>=3?'g':'s')+'" style="left:'+col*28+'px;top:'+row*28+'px">'+r+'</div>'});
+  $('road').innerHTML=rd;$('road').style.minWidth=Math.max(0,Math.ceil(Math.min(S.h.length,180)/6)*28+8)+'px';
+  var bd=$('road').parentNode;bd.scrollLeft=bd.scrollWidth;
+  var nm={bs:'BIG / SMALL',oe:'ODD / EVEN',tn:'৩ সংখ্যা'};
+  $('perf').innerHTML=['bs','oe','tn'].map(function(k){var s=S.st[k],t=s[0]+s[1];return '<tr><td>'+nm[k]+'</td><td class="ok">'+s[0]+'</td><td class="bad">'+s[1]+'</td><td>'+(t?Math.round(s[0]*100/t)+'%':'–')+'</td></tr>'}).join('');
+  function m(v){return v===null?'<span class="sk">–</span>':v?'<span class="ok">✓</span>':'<span class="bad">✗</span>'}
+  $('log').innerHTML=S.log.slice(-10).reverse().map(function(o){return '<tr><td><b>'+o.r+'</b></td><td>'+m(o.bs)+'</td><td>'+m(o.oe)+'</td><td>'+m(o.tn)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="muted">এখনো কোনো ফলাফল নেই</td></tr>';
+  $('win').value=S.win;
+}
+$('btns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)add(+b.dataset.n)});
+$('undo').onclick=function(){if(!S.h.length)return;var last=S.log.length&&S.log[S.log.length-1];if(last&&last.r===S.h[S.h.length-1]){S.log.pop();['bs','oe','tn'].forEach(function(k){if(last[k]!==null)S.st[k][last[k]?0:1]--})}S.h.pop();save();render()};
+$('padd').onclick=function(){var d=$('paste').value.replace(/[^1-4]/g,'').split('').map(Number);if(!d.length)return;S.h=S.h.concat(d).slice(-2000);$('paste').value='';save();render()};
+$('win').onchange=function(){var v=parseInt(this.value,10);S.win=Math.max(8,Math.min(200,isNaN(v)?20:v));save();render()};
+$('clr').onclick=function(){if(confirm('সব History ও হিসাব মুছে যাবে। নিশ্চিত?')){S={h:[],win:S.win,st:{bs:[0,0],oe:[0,0],tn:[0,0]},log:[]};save();render()}};
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
