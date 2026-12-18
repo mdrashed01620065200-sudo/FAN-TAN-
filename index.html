@@ -5,7 +5,7 @@
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>FAN TAN Signals</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{color-scheme:dark;--bg:#050403;--card:#0f0c07;--line:#5b4515;--tx:#fff4d6;--mu:#b5a578;--good:#2fd47a;--med:#f2b134;--no:#7d7794;--big:#d49a22;--small:#3f9a3a;
+:root{color-scheme:dark;--bg:#050403;--card:#0f0c07;--line:#5b4515;--tx:#fff4d6;--mu:#b5a578;--cbs:#1e90ff;--coe:#ff3d9a;--ctn:#a45cff;--good:#2fd47a;--med:#f2b134;--no:#7d7794;--big:#d49a22;--small:#3f9a3a;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.5;background:radial-gradient(120% 55% at 50% -8%,#3a2a08 0%,#050403 60%) fixed,#050403}
@@ -42,8 +42,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .road{position:relative;height:168px;min-width:100%;background-image:linear-gradient(#d4d4de 1px,transparent 1px),linear-gradient(90deg,#d4d4de 1px,transparent 1px);background-size:28px 28px}
 .cell{position:absolute;width:22px;height:22px;margin:3px;border-radius:50%;color:#fff;font-size:12px;line-height:22px;text-align:center;font-weight:700}
 .cell.s{background:#1f9a4a}.cell.g{background:#e0a21c}
-.cell i{position:absolute;top:-8px;right:-9px;width:15px;height:15px;border-radius:50%;font-size:9px;line-height:15px;font-style:normal;color:#08101c;font-weight:900}
-.bd.gok{background:var(--good)}.bd.gbad{background:#ff4d52;color:#fff}.bd.mok{background:var(--med)}.bd.mbad{background:#b46bff;color:#fff}
+.cell i.bd{position:absolute;width:16px;height:16px;border-radius:50%;font-size:9px;line-height:12px;font-style:normal;font-weight:900;color:#fff;text-align:center;z-index:2}
+.bd.bs{top:-9px;right:-10px;--c:var(--cbs)}.bd.oe{bottom:-9px;right:-10px;--c:var(--coe)}.bd.tn{top:-9px;left:-10px;--c:var(--ctn)}
+.bd.ok{background:var(--c);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--c)}
+.bd.wr{background:#e11d2a;border:2px solid var(--c)}
 .lg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:8px;font-size:11px;color:var(--mu)}
 .lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 /* signals */
@@ -51,7 +53,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .sc{background:var(--card);border:2px solid #3d3858;border-radius:14px;padding:8px 6px;text-align:center;min-width:0}
 .sc.good{border-color:var(--good);box-shadow:0 0 14px rgba(47,212,122,.22)}.sc.med{border-color:var(--med);box-shadow:0 0 14px rgba(242,177,52,.2)}
 .sh{display:flex;flex-direction:column;align-items:center;gap:3px;margin-bottom:2px}
-.sh b{font-size:12px;color:#f5c542;line-height:1.15}
+.sc.t-bs{--c:var(--cbs)}.sc.t-oe{--c:var(--coe)}.sc.t-tn{--c:var(--ctn)}
+.sc{border-top:5px solid var(--c)}
+.sh b{font-size:12px;color:var(--c);line-height:1.15}
+.lr{font-size:11px;font-weight:800;margin-top:6px}.lr.w{color:var(--good)}.lr.l{color:#ff6b6b}
+.lg i.bd2{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+.fx{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:220px;max-width:92vw;pointer-events:none}
+.fxr{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;font-weight:800;font-size:18px;animation:fxp .35s}
+.fxr .ic{font-size:30px;line-height:1}
+.fxr.w{background:linear-gradient(#0a3a1c,#041a0c);border:2px solid var(--c);color:#fff;box-shadow:0 0 26px var(--c)}
+.fxr.l{background:linear-gradient(#3a0a0e,#1a0306);border:2px solid #ff4d52;color:#ff8a8a;box-shadow:0 0 22px #ff4d52}
+.fxr .nm{color:var(--c)}.fxr small{display:block;font-size:12px;font-weight:600;opacity:.85}
+@keyframes fxp{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+th.h-bs{color:var(--cbs)}th.h-oe{color:var(--coe)}th.h-tn{color:var(--ctn)}
 .tag{font-size:10px;font-weight:800;border-radius:999px;padding:0 8px;color:#1a1204;background:linear-gradient(#ffe27a,#d9a21b);white-space:nowrap}
 .cls{font-weight:700;font-size:12.5px;margin:2px 0 6px}.good .cls{color:var(--good)}.med .cls{color:var(--med)}.wait .cls,.no .cls{color:var(--no)}
 .pr{display:grid;gap:5px}
@@ -92,12 +106,13 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not
 </style>
 </head>
 <body>
+<div class="fx" id="fx"></div>
 <main>
 <header class="hd">
   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="lg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff2a8"/><stop offset=".6" stop-color="#f0b82a"/><stop offset="1" stop-color="#9a6a08"/></radialGradient></defs><circle cx="50" cy="50" r="45" fill="#0a0805" stroke="#d9a21b" stroke-width="5"/><circle cx="50" cy="50" r="19" fill="url(#lg)"/></svg>
   <div class="ht"><div class="t1">FAN</div><div class="t2">TAN</div><div class="t3">Prediction Signals</div></div>
   <div class="ttl">Evolution · Fan Tan</div>
-  <button class="hb" id="undo">↶ আনডু</button>
+  <button class="hb" id="snd" aria-label="সাউন্ড">🔊</button><button class="hb" id="undo">↶ আনডু</button>
 </header>
 
 <div class="tabs"><button id="tTr">📊 প্রশিক্ষণ</button><button id="tLv">📈 সিগন্যাল (লাইভ)</button></div>
@@ -119,7 +134,7 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not
     <div class="rh"><h2 id="rhT">রেজাল্ট হিস্ট্রি</h2><span class="cp g"><i>BIG</i><span id="nB">0</span></span><span class="cp s"><i>SMALL</i><span id="nS">0</span></span></div>
     <div class="ratio" id="ratio"></div>
     <div class="board" id="bd"><div class="road" id="road"></div></div>
-    <div class="lg"><span><i style="background:var(--good)"></i>GOOD সঠিক ✓</span><span><i style="background:#ff4d52"></i>GOOD ভুল ✗</span><span><i style="background:var(--med)"></i>MEDIUM সঠিক ✓</span><span><i style="background:#b46bff"></i>MEDIUM ভুল ✗</span></div>
+    <div class="lg"><span><i class="bd2" style="background:var(--cbs)"></i>BIG/SMALL</span><span><i class="bd2" style="background:var(--coe)"></i>ODD/EVEN</span><span><i class="bd2" style="background:var(--ctn)"></i>৩ সংখ্যা</span></div><div class="lg" style="margin-top:4px"><span><i class="bd2" style="background:#fff;border:2px solid #888;box-shadow:inset 0 0 0 3px #888"></i>রঙিন ভরাট ✓ = সঠিক</span><span><i class="bd2" style="background:#e11d2a;border:2px solid #888"></i>লাল + রঙিন কিনারা ✗ = ভুল</span></div>
   </div>
 
   <div class="sigs" id="sigs"></div>
@@ -153,7 +168,7 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not
   <div class="card"><h2>পারফরম্যান্স</h2>
     <table><tr><th>সিগন্যাল</th><th>GOOD ✓/✗</th><th>MED ✓/✗</th><th>হিট %</th></tr><tbody id="perf"></tbody></table>
     <h2 style="margin-top:14px">শেষ ১২ সিগন্যাল</h2>
-    <table><tr><th>ফল</th><th>BIG/SMALL</th><th>ODD/EVEN</th><th>৩ সংখ্যা</th></tr><tbody id="log"></tbody></table>
+    <table><tr><th>ফল</th><th class="h-bs">BIG/SMALL</th><th class="h-oe">ODD/EVEN</th><th class="h-tn">৩ সংখ্যা</th></tr><tbody id="log"></tbody></table>
   </div>
   <div class="card"><h2>সেভ করা সেশন</h2><div id="sess"></div></div>
 </section>
@@ -302,14 +317,37 @@ function sigAll(){var a=sigBin('bs'),b=sigBin('oe'),c=sigTN();return{bs:a,oe:b,t
 /* ---------- হিসাব ---------- */
 function apply(x,sg){TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;var p=x.p[t];S.tot[t][p.cls][v?0:1]+=sg;if(p.rk){var key=t+':'+p.rk,q=S.rk[key]||(S.rk[key]=[0,0]);q[1]+=sg;if(v)q[0]+=sg}})}
 function act(s){return s&&(s.cls==='good'||s.cls==='med')}
+
+/* ---------- সাউন্ড ও ইফেক্ট ---------- */
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,type,vol,f2){var a=ac();if(!a||S.snd===false)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function sClick(){tone(900,0,.05,'square',.08)}
+function sWin(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,i*.09,.22,'triangle',.22)});tone(1568,.5,.5,'sine',.18)}
+function sLoss(){tone(330,0,.28,'sawtooth',.16,180);tone(220,.22,.45,'sawtooth',.16,90)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b)sClick()});
+var fxT=0;
+function showFx(rows){
+  var nm={bs:'BIG / SMALL',oe:'ODD / EVEN',tn:'৩ সংখ্যা'},h='';
+  rows.forEach(function(q){h+='<div class="fxr '+(q.ok?'w':'l')+'" style="--c:var(--c'+q.t+')"><span class="ic">'+(q.ok?'🏆':'✖')+'</span><div><span class="nm">'+nm[q.t]+'</span> — '+(q.ok?'সঠিক! জিতেছেন':'ভুল, লস')+'<small>'+q.txt+'</small></div></div>'});
+  $('fx').innerHTML=h;clearTimeout(fxT);fxT=setTimeout(function(){$('fx').innerHTML=''},2600);
+}
+function outcome(x){
+  var rows=[],w=0,l=0;
+  TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;var p=x.p[t];rows.push({t:t,ok:v,txt:(t==='tn'?'বাদ '+p.ex:NM[t][p.side==='A'?0:1])+' · ফল '+x.r});v?w++:l++});
+  if(!rows.length)return;
+  showFx(rows);
+  setTimeout(function(){if(w&&!l)sWin();else if(l&&!w)sLoss();else{sWin();setTimeout(sLoss,650)}if(l&&navigator.vibrate)navigator.vibrate(180)},140);
+}
 function add(r){
   var g=sigAll(),p={};
   TYPES.forEach(function(t){var s=g[t];p[t]=act(s)?{cls:s.cls,side:s.side,ex:s.ex,ps:+s.ps.toFixed(3),rk:s.rk}:null});
-  var x={r:r,p:p};S.rs.push(x);apply(x,1);save();render();
+  var x={r:r,p:p};S.rs.push(x);apply(x,1);save();render();outcome(x);
 }
 /* ---------- রেন্ডার ---------- */
 function mode(m){S.mode=m;save();render()}
 function card(t,title,s){
+  var lx=S.rs[S.rs.length-1],lv=lx?okOf(t,lx):null,lr=lv===null?'':'<div class="lr '+(lv?'w':'l')+'">আগের: '+(lv?'🏆 সঠিক':'✖ ভুল')+'</div>';
   var cl=act(s)?s.cls:'no',lab=!s||s.cls==='wait'?'ডাটা সংগ্রহ':s.cls==='good'?'GOOD সিগন্যাল':s.cls==='med'?'MEDIUM সিগন্যাল':s.cls==='cool'?'বিরতি':'অপেক্ষা';
   var tag=act(s)?'স্কোর '+pct(s.ps)+'%':(s&&s.cls==='wait'?(s.n||0)+'/'+MIN:'—'),body='';
   if(t==='tn'){
@@ -320,7 +358,7 @@ function card(t,title,s){
     if(act(s))body='<div class="pr"><div class="opt '+cA+(s.side==='A'?' on':'')+'">'+a+'</div><div class="opt '+cB+(s.side==='B'?' on':'')+'">'+b+'</div></div><div class="bar"><i style="width:'+Math.min(100,Math.round((s.ps-.6)*250))+'%"></i></div>';
     else body='<div class="wt">—<small>'+(s&&s.cls==='cool'?s.left+' হাত বিরতি':'সিগন্যাল নেই')+'</small></div>';
   }
-  return '<div class="sc '+cl+'"><div class="sh"><b>'+title+'</b><span class="tag">'+tag+'</span></div><div class="cls">'+lab+'</div>'+body+'</div>';
+  return '<div class="sc t-'+t+' '+cl+'"><div class="sh"><b>'+title+'</b><span class="tag">'+tag+'</span></div><div class="cls">'+lab+'</div>'+body+lr+'</div>';
 }
 function roadHtml(){
   var occ={},cells=[],pc=-1,pr=0,runStart=0,prev=null,i,x,side,c,r;
@@ -337,8 +375,8 @@ function roadHtml(){
   var shift=Math.max(0,maxc-60); /* শেষ ৬০ কলাম দেখাবে */
   cells.forEach(function(q){
     if(q[0]-shift<0)return;
-    var x=q[2],p=x.p.bs,b='';
-    if(p){var ok=okOf('bs',x);b='<i class="bd '+(p.cls==='good'?(ok?'gok':'gbad'):(ok?'mok':'mbad'))+'">'+(ok?'✓':'✗')+'</i>'}
+    var x=q[2],b='';
+    TYPES.forEach(function(t){var p=x.p[t];if(!p)return;var ok=okOf(t,x);b+='<i class="bd '+t+' '+(ok?'ok':'wr')+'" title="'+(p.cls==='good'?'GOOD':'MEDIUM')+'">'+(ok?'✓':'✗')+'</i>'});
     h+='<div class="cell '+(x.r>=3?'g':'s')+'" style="left:'+(q[0]-shift)*28+'px;top:'+q[1]*28+'px">'+x.r+b+'</div>';
   });
   return[h,(maxc-shift+1)*28+8];
@@ -388,6 +426,8 @@ function render(){
 }
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* ---------- ইভেন্ট ---------- */
+function sndUI(){$('snd').textContent=S.snd===false?'🔇':'🔊'}
+$('snd').onclick=function(){S.snd=S.snd===false;save();sndUI();if(S.snd!==false)sClick()};sndUI();
 $('tTr').onclick=function(){mode('train')};$('tLv').onclick=function(){mode('live')};
 $('btns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)add(+b.dataset.n)});
 $('undo').onclick=function(){if(!S.rs.length)return;apply(S.rs.pop(),-1);save();render()};
