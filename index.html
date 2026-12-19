@@ -102,6 +102,7 @@ textarea{width:100%;background:#0a0805;color:var(--tx);border:1px solid var(--li
 table{width:100%;border-collapse:collapse;font-size:12.5px}th{font-size:11px;color:var(--mu);font-weight:600;text-align:left;padding:2px 0}
 td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not(:first-child){text-align:center}
 .ok{color:var(--good);font-weight:800}.bad{color:#ff6b6b;font-weight:800}.sk{color:var(--no)}
+.stk{font-size:11.5px;font-weight:800;margin-top:6px;color:#f5c542}
 .warn{background:#2a2110;border:1px solid #5a4516;color:#f2d28a;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-top:8px}
 </style>
 </head>
@@ -155,14 +156,18 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not
   <div class="card"><h2>ব্যালেন্স ও স্টেক</h2>
     <div class="stats" id="bank"></div>
     <div class="row">
-      <label>শুরুর ব্যালেন্স <input type="number" id="cBal" min="1"></label><label>বেস স্টেক <input type="number" id="cBase" min="1"></label>
+      <label>শুরুর ব্যালেন্স <input type="number" id="cBal" min="1"></label>
     </div>
+    <div class="row"><label style="color:var(--cbs)">BIG/SMALL বেস স্টেক <input type="number" id="cB_bs" min="1"></label><label style="color:var(--coe)">ODD/EVEN বেস স্টেক <input type="number" id="cB_oe" min="1"></label><label style="color:var(--ctn)">৩ সংখ্যা বেস স্টেক <input type="number" id="cB_tn" min="1"></label></div>
+    <div class="row"><label><input type="checkbox" id="cRec"> লসের পর অটো রিকভারি স্টেক</label><label>সর্বোচ্চ ধাপ <input type="number" id="cMaxs" min="1" max="12"></label></div>
+    <div id="stk" style="margin-top:10px"></div>
     <div class="row">
       <label>BIG/SMALL লাভ % <input type="number" id="cPbs" min="1"></label><label>ODD/EVEN লাভ % <input type="number" id="cPoe" min="1"></label><label>৩ সংখ্যা লাভ % <input type="number" id="cPtn" min="1"></label>
     </div>
     <div class="row"><label>বিশ্লেষণ উইন্ডো (শেষ কত হাত, ০ = সব) <input type="number" id="cWin" min="0" max="500"></label></div>
     <div class="row"><label>২ বার ভুলের পর বাদ দেওয়া হাত <input type="number" id="cSkip" min="0" max="20"></label><label>৩ বার সঠিকের পর বিরতি (হাত) <input type="number" id="cWp" min="0" max="20"></label></div>
-    <div class="muted" style="margin-top:8px">শুধু GOOD ও MEDIUM সিগন্যালে স্টেক ধরা হয়; প্রতিটি সক্রিয় সিগন্যালে একই বেস স্টেক (হারলে স্টেক বাড়ে না)। ৩ সংখ্যায় ৪টির ৩টি ঢাকা থাকে, তাই লাভ % কম। নিজের টেবিলের নিয়মের সঙ্গে মিলিয়ে নিন।</div>
+    <div class="muted" style="margin-top:8px">শুধু GOOD ও MEDIUM সিগন্যালে স্টেক ধরা হয়, প্রতিটি সিগন্যালের নিজস্ব স্টেক ও রিকভারি চলে। রিকভারি মানে: হারলে পরের স্টেক = (জমা লস ÷ লাভ%) + বেস স্টেক, ফলে জিতলে আগের সব লস উঠে এসে একটা বেস-জেতার সমান লাভ থাকে (লাভ ১০০% হলে ২ গুন, ৩৩% হলে প্রায় ৪ গুন)। সর্বোচ্চ ধাপে পৌঁছে হারলে জমা লস ছেড়ে দিয়ে বেস স্টেকে ফেরা হয়।</div>
+    <div class="warn">⚠ প্রতিবার হারলে স্টেক দ্রুত বাড়ে। কয়েকবার টানা ভুল হলে স্টেক ব্যালেন্সের বড় অংশ নিয়ে নেয়, আর কোনো সিগন্যালই জেতার নিশ্চয়তা দেয় না। তাই সর্বোচ্চ ধাপ ও বেস স্টেক নিজের ব্যালেন্সের তুলনায় ছোট রাখুন।</div>
   </div>
 
   <div class="card"><h2>পারফরম্যান্স</h2>
@@ -179,9 +184,9 @@ td{padding:5px 0;border-bottom:1px solid var(--line)}td:not(:first-child),th:not
 <script>
 var $=function(i){return document.getElementById(i)},KEY='fantan-v2',MIN=10,FLOOR=.60,TYPES=['bs','oe','tn'];
 var TIERS=[10,15,20,30,50,80,120,200,300,500];
-function fresh(){return{mem:[],rs:[],sess:[],mode:'live',tbl:'D2',tot:{bs:{good:[0,0],med:[0,0]},oe:{good:[0,0],med:[0,0]},tn:{good:[0,0],med:[0,0]}},rk:{},cfg:{bal:10000,base:50,win:100,pbs:100,poe:100,ptn:33,skip:0,wp:3}}}
+function fresh(){return{mem:[],rs:[],sess:[],mode:'live',tbl:'D2',tot:{bs:{good:[0,0],med:[0,0]},oe:{good:[0,0],med:[0,0]},tn:{good:[0,0],med:[0,0]}},rk:{},cfg:{bal:10000,b_bs:50,b_oe:50,b_tn:50,rec:true,maxs:5,win:100,pbs:100,poe:100,ptn:33,skip:0,wp:3}}}
 var S=fresh();
-try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){var f=fresh();for(var k in f)if(d[k]===undefined)d[k]=f[k];for(var k2 in f.cfg)if(d.cfg[k2]===undefined)d.cfg[k2]=f.cfg[k2];S=d}}catch(e){}
+try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){if(d.cfg&&d.cfg.b_bs===undefined&&d.cfg.base)['bs','oe','tn'].forEach(function(t){d.cfg['b_'+t]=d.cfg.base});var f=fresh();for(var k in f)if(d[k]===undefined)d[k]=f[k];for(var k2 in f.cfg)if(d.cfg[k2]===undefined)d.cfg[k2]=f.cfg[k2];S=d}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function pct(x){return Math.round(x*100)}
 function sideOf(t,r){return t==='bs'?(r>=3?'A':'B'):(r%2?'A':'B')}
@@ -313,6 +318,17 @@ function sigTN(){
   var o={cls:cls,rk:'tn'+best.k,ex:best.e,v:SET[best.e],ps:best.ps,k:best.n,hit:best.hit,txt:'স্মৃতি: শেষ '+best.k+' ফলের মতো পরিস্থিতি '+best.n+' বার এসেছিল, এর পরে '+best.e+' এসেছে মাত্র '+(best.n-best.hit)+' বার — তাই '+best.e+' বাদ'};
   return refine(o,'tn',trace('tn').f,.80);
 }
+function bankSim(){
+  var c=S.cfg,pay={bs:c.pbs,oe:c.poe,tn:c.ptn},st={},bal=c.bal,mn=bal,pk=bal,w=0,l=0,wo=0;
+  TYPES.forEach(function(t){st[t]={L:0,n:0}});
+  function stake(t){var q=st[t],b=c['b_'+t];if(!c.rec||q.L===0)return b;return Math.ceil(q.L/(pay[t]/100)+b)}
+  S.rs.forEach(function(x){TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;var s=stake(t),q=st[t];
+    if(v){bal+=s*pay[t]/100;w++;q.L=0;q.n=0}else{bal-=s;l++;q.L+=s;q.n++;if(c.rec&&q.n>=c.maxs){q.L=0;q.n=0;wo++}}});
+    mn=Math.min(mn,bal);pk=Math.max(pk,bal)});
+  var nx={};TYPES.forEach(function(t){nx[t]={s:stake(t),n:st[t].n,L:st[t].L}});
+  return{bal:bal,mn:mn,pk:pk,w:w,l:l,wo:wo,nx:nx,pay:pay};
+}
+var NX=null;
 function sigAll(){var a=sigBin('bs'),b=sigBin('oe'),c=sigTN();return{bs:a,oe:b,tn:c}}
 /* ---------- হিসাব ---------- */
 function apply(x,sg){TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;var p=x.p[t];S.tot[t][p.cls][v?0:1]+=sg;if(p.rk){var key=t+':'+p.rk,q=S.rk[key]||(S.rk[key]=[0,0]);q[1]+=sg;if(v)q[0]+=sg}})}
@@ -332,17 +348,17 @@ function showFx(rows){
   rows.forEach(function(q){h+='<div class="fxr '+(q.ok?'w':'l')+'" style="--c:var(--c'+q.t+')"><span class="ic">'+(q.ok?'🏆':'✖')+'</span><div><span class="nm">'+nm[q.t]+'</span> — '+(q.ok?'সঠিক! জিতেছেন':'ভুল, লস')+'<small>'+q.txt+'</small></div></div>'});
   $('fx').innerHTML=h;clearTimeout(fxT);fxT=setTimeout(function(){$('fx').innerHTML=''},2600);
 }
-function outcome(x){
+function outcome(x,B0){
   var rows=[],w=0,l=0;
-  TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;var p=x.p[t];rows.push({t:t,ok:v,txt:(t==='tn'?'বাদ '+p.ex:NM[t][p.side==='A'?0:1])+' · ফল '+x.r});v?w++:l++});
+  TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;var p=x.p[t];var sk=B0.nx[t].s,pf=Math.round(sk*B0.pay[t])/100;rows.push({t:t,ok:v,txt:(t==='tn'?'বাদ '+p.ex:NM[t][p.side==='A'?0:1])+' · ফল '+x.r+' · স্টেক '+sk+' → '+(v?'+'+pf:'−'+sk)});v?w++:l++});
   if(!rows.length)return;
   showFx(rows);
   setTimeout(function(){if(w&&!l)sWin();else if(l&&!w)sLoss();else{sWin();setTimeout(sLoss,650)}if(l&&navigator.vibrate)navigator.vibrate(180)},140);
 }
 function add(r){
-  var g=sigAll(),p={};
+  var g=sigAll(),p={},B0=bankSim();
   TYPES.forEach(function(t){var s=g[t];p[t]=act(s)?{cls:s.cls,side:s.side,ex:s.ex,ps:+s.ps.toFixed(3),rk:s.rk}:null});
-  var x={r:r,p:p};S.rs.push(x);apply(x,1);save();render();outcome(x);
+  var x={r:r,p:p};S.rs.push(x);apply(x,1);save();render();outcome(x,B0);
 }
 /* ---------- রেন্ডার ---------- */
 function mode(m){S.mode=m;save();render()}
@@ -358,7 +374,8 @@ function card(t,title,s){
     if(act(s))body='<div class="pr"><div class="opt '+cA+(s.side==='A'?' on':'')+'">'+a+'</div><div class="opt '+cB+(s.side==='B'?' on':'')+'">'+b+'</div></div><div class="bar"><i style="width:'+Math.min(100,Math.round((s.ps-.6)*250))+'%"></i></div>';
     else body='<div class="wt">—<small>'+(s&&s.cls==='cool'?s.left+' হাত বিরতি':'সিগন্যাল নেই')+'</small></div>';
   }
-  return '<div class="sc t-'+t+' '+cl+'"><div class="sh"><b>'+title+'</b><span class="tag">'+tag+'</span></div><div class="cls">'+lab+'</div>'+body+lr+'</div>';
+  var sk=act(s)&&NX?'<div class="stk">স্টেক '+NX[t].s+(NX[t].n?' · ধাপ '+(NX[t].n+1):'')+'</div>':'';
+  return '<div class="sc t-'+t+' '+cl+'"><div class="sh"><b>'+title+'</b><span class="tag">'+tag+'</span></div><div class="cls">'+lab+'</div>'+body+sk+lr+'</div>';
 }
 function roadHtml(){
   var occ={},cells=[],pc=-1,pr=0,runStart=0,prev=null,i,x,side,c,r;
@@ -399,7 +416,7 @@ function render(){
   var tot=nb+ns,pb=tot?Math.round(nb*100/tot):0;
   $('ratio').innerHTML=tot?'<div class="g" style="width:'+pb+'%">BIG '+pb+'%</div><div class="s" style="width:'+(100-pb)+'%">SMALL '+(100-pb)+'%</div>':'';
   var rd=roadHtml();$('road').innerHTML=rd[0];$('road').style.minWidth=rd[1]+'px';$('bd').scrollLeft=$('bd').scrollWidth;
-  var g=sigAll();
+  var g=sigAll(),B=bankSim();NX=B.nx;
   $('sigs').innerHTML=card('bs','BIG / SMALL',g.bs)+card('oe','ODD / EVEN',g.oe)+card('tn','৩ সংখ্যা',g.tn);
   var on=TYPES.filter(function(t){return act(g[t])});
   if(on.length){
@@ -411,11 +428,11 @@ function render(){
     $('stat').innerHTML='<div class="card nosig"><div class="a">কোনো সিগন্যাল নেই</div><div class="b">NO SIGNAL</div><div class="c">'+(S.rs.length<MIN?'ডাটা জমছে — '+S.rs.length+'/'+MIN+' হাত।':(uniq[0]||'স্পষ্ট প্যাটার্ন নেই।'))+'</div></div>';
   }
   /* ব্যালেন্স */
-  var c=S.cfg,bal=c.bal,mn=bal,wins=0,loss=0,pay={bs:c.pbs,oe:c.poe,tn:c.ptn};
-  S.rs.forEach(function(x){TYPES.forEach(function(t){var v=okOf(t,x);if(v===null)return;if(v){bal+=c.base*pay[t]/100;wins++}else{bal-=c.base;loss++}});mn=Math.min(mn,bal)});
-  var pl=Math.round((bal-c.bal)*100)/100;bal=Math.round(bal*100)/100;mn=Math.round(mn*100)/100;
-  $('bank').innerHTML=[['বর্তমান ব্যালেন্স',bal,''],['মোট লাভ/লস',(pl>=0?'+':'')+pl,pl>=0?'up':'dn'],['প্রতি সিগন্যালে স্টেক',c.base,''],['জেতা / হারা',wins+' / '+loss,''],['সর্বনিম্ন ব্যালেন্স',mn,'']].map(function(q){return '<div class="st"><small>'+q[0]+'</small><b class="'+q[2]+'">'+q[1]+'</b></div>'}).join('');
-  ['bal','base','win','pbs','poe','ptn','skip','wp'].forEach(function(k){var el=$('c'+k.charAt(0).toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=c[k]});
+  var c=S.cfg,pl=Math.round((B.bal-c.bal)*100)/100,bal=Math.round(B.bal*100)/100,mn=Math.round(B.mn*100)/100;
+  $('bank').innerHTML=[['বর্তমান ব্যালেন্স',bal,''],['মোট লাভ/লস',(pl>=0?'+':'')+pl,pl>=0?'up':'dn'],['জেতা / হারা',B.w+' / '+B.l,''],['সর্বনিম্ন ব্যালেন্স',mn,''],['সর্বোচ্চ ব্যালেন্স',Math.round(B.pk*100)/100,''],['ছেড়ে দেওয়া লস-সিরিজ',B.wo,B.wo?'dn':'']].map(function(q){return '<div class="st"><small>'+q[0]+'</small><b class="'+q[2]+'">'+q[1]+'</b></div>'}).join('');
+  var nmx={bs:'BIG / SMALL',oe:'ODD / EVEN',tn:'৩ সংখ্যা'},risk=false;
+  $('stk').innerHTML='<table><tr><th>পরের স্টেক</th><th>বেস</th><th>ধাপ</th><th>জমা লস</th><th>স্টেক</th></tr>'+TYPES.map(function(t){var q=B.nx[t];if(q.s>B.bal)risk=true;return '<tr><td style="color:var(--c'+t+')"><b>'+nmx[t]+'</b></td><td>'+c['b_'+t]+'</td><td>'+(q.n+1)+'</td><td class="'+(q.L?'bad':'')+'">'+q.L+'</td><td><b>'+q.s+'</b></td></tr>'}).join('')+'</table>'+(risk?'<div class="warn">⚠ পরের স্টেক বর্তমান ব্যালেন্সের চেয়ে বেশি। বেস স্টেক কমান বা সর্বোচ্চ ধাপ কমান।</div>':'');
+  ['bal','b_bs','b_oe','b_tn','win','pbs','poe','ptn','skip','wp','maxs'].forEach(function(k){var el=$('c'+k.charAt(0).toUpperCase()+k.slice(1));if(el&&document.activeElement!==el)el.value=c[k]});$('cRec').checked=!!c.rec;
   if(document.activeElement!==$('tbl'))$('tbl').value=S.tbl;
   /* পারফরম্যান্স */
   var nm2={bs:'BIG / SMALL',oe:'ODD / EVEN',tn:'৩ সংখ্যা'};
@@ -441,9 +458,10 @@ $('snew').onclick=function(){
   S.mem=S.mem.concat(S.rs.map(function(x){return x.r})).slice(-5000);S.rs=[];save();render();
 };
 $('tbl').oninput=function(){S.tbl=this.value;save()};
-[['cBal','bal',1],['cBase','base',1],['cPbs','pbs',1],['cPoe','poe',1],['cPtn','ptn',1],['cWin','win',0],['cSkip','skip',0],['cWp','wp',0]].forEach(function(q){
+[['cBal','bal',1],['cB_bs','b_bs',1],['cB_oe','b_oe',1],['cB_tn','b_tn',1],['cMaxs','maxs',1],['cPbs','pbs',1],['cPoe','poe',1],['cPtn','ptn',1],['cWin','win',0],['cSkip','skip',0],['cWp','wp',0]].forEach(function(q){
   $(q[0]).onchange=function(){var v=parseFloat(this.value);if(isNaN(v)||v<q[2])v=S.cfg[q[1]];S.cfg[q[1]]=v;save();render()};
 });
+$('cRec').onchange=function(){S.cfg.rec=this.checked;save();render()};
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
